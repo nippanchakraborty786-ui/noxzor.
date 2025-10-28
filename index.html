@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOXZOR</title>
+    <link rel="icon" type="image/png" href="no.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+   
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation">
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+    </div>
+
+    <!-- Particle Animation -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Page Transition -->
+    <div class="page-transition" id="pageTransition">
+        <div class="logo">NOXZOR</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">NOXZOR</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#expertise">Expertise</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="index2.html">Hosting</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>NOXZOR</h1>
+            <p>We Build Digital Dreams with Code.</p>
+            <a href="#about" class="btn">Explore More</a>
+        </div>
+    </section>
+
+    <!-- About Preview -->
+    <section class="about-preview" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>At NOXZOR, we specialize in creating professional websites, mobile apps, and full-stack coding solutions that bring ideas to life with precision and beauty.</p>
+                    <p>Our team of expert developers and designers work together to deliver cutting-edge digital experiences that push the boundaries of technology and design.</p>
+                    <p>Founded in 2015, we've helped over 200 clients transform their digital presence and achieve their business goals through innovative technology solutions.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Web Development</h3>
+                        <p>Custom websites and web applications built with modern technologies.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Mobile Apps</h3>
+                        <p>Native and cross-platform mobile applications for iOS and Android.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3>UI/UX Design</h3>
+                        <p>Beautiful, intuitive interfaces designed with the user in mind.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section class="expertise" id="expertise">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Expertise</h2>
+            </div>
+            <div class="expertise-grid">
+                <!-- Python/Django -->
+                <div class="expertise-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <div class="category-title">
+                            <h3>Python & Django</h3>
+                            <p>Backend Development</p>
+                        </div>
+                    </div>
+                    <ul class="tech-list">
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fab fa-python"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>Python</h4>
+                                <p>Advanced scripting & automation</p>
+                            </div>
+                        </li>
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>Django Framework</h4>
+                                <p>Full-stack web applications</p>
+                            </div>
+                        </li>
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>Django REST</h4>
+                                <p>API development & integration</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Frontend Development -->
+                <div class="expertise-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fab fa-html5"></i>
+                        </div>
+                        <div class="category-title">
+                            <h3>Frontend Development</h3>
+                            <p>HTML/CSS/JavaScript</p>
+                        </div>
+                    </div>
+                    <ul class="tech-list">
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fab fa-html5"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>HTML5</h4>
+                                <p>Semantic markup & structure</p>
+                            </div>
+                        </li>
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fab fa-css3-alt"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>CSS3</h4>
+                                <p>Modern styling & animations</p>
+                            </div>
+                        </li>
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fab fa-js"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>JavaScript ES6+</h4>
+                                <p>Interactive web experiences</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- React & React Native -->
+                <div class="expertise-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fab fa-react"></i>
+                        </div>
+                        <div class="category-title">
+                            <h3>React & React Native</h3>
+                            <p>Cross-platform Development</p>
+                        </div>
+                    </div>
+                    <ul class="tech-list">
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fab fa-react"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>React.js</h4>
+                                <p>Modern web applications</p>
+                            </div>
+                        </li>
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fas fa-mobile"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>React Native</h4>
+                                <p>Cross-platform mobile apps</p>
+                            </div>
+                        </li>
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>Next.js</h4>
+                                <p>Server-side rendering</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- JavaScript Animation -->
+                <div class="expertise-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-film"></i>
+                        </div>
+                        <div class="category-title">
+                            <h3>JavaScript Animation</h3>
+                            <p>Interactive Experiences</p>
+                        </div>
+                    </div>
+                    <ul class="tech-list">
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>GSAP</h4>
+                                <p>Professional animations</p>
+                            </div>
+                        </li>
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>Three.js</h4>
+                                <p>3D web experiences</p>
+                            </div>
+                        </li>
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>Canvas API</h4>
+                                <p>Custom graphics & animations</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- WordPress -->
+                <div class="expertise-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fab fa-wordpress"></i>
+                        </div>
+                        <div class="category-title">
+                            <h3>WordPress</h3>
+                            <p>CMS Development</p>
+                        </div>
+                    </div>
+                    <ul class="tech-list">
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fab fa-wordpress"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>WordPress Theme</h4>
+                                <p>Custom theme development</p>
+                            </div>
+                        </li>
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fas fa-plug"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>Plugin Development</h4>
+                                <p>Custom functionality</p>
+                            </div>
+                        </li>
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>WooCommerce</h4>
+                                <p>E-commerce solutions</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Additional Technologies -->
+                <div class="expertise-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="category-title">
+                            <h3>Additional Technologies</h3>
+                            <p>Tools & Platforms</p>
+                        </div>
+                    </div>
+                    <ul class="tech-list">
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fab fa-git-alt"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>Git & GitHub</h4>
+                                <p>Version control & collaboration</p>
+                            </div>
+                        </li>
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>AWS & Heroku</h4>
+                                <p>Cloud deployment</p>
+                            </div>
+                        </li>
+                        <li class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="tech-info">
+                                <h4>PostgreSQL & MySQL</h4>
+                                <p>Database management</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="2">0</span>
+                    <span class="stat-text">Projects Completed</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="2">0</span>
+                    <span class="stat-text">Happy Clients</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="6">0</span>
+                    <span class="stat-text">Years Experience</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="3">0</span>
+                    <span class="stat-text">Team Members</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Preview -->
+    <section class="portfolio-preview" id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Work</h2>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Project 1" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Warm Pika</h3>
+                        <p>E-commerce platform with advanced filtering</p>
+                        <a href="https://warm-pika-ab9e64.netlify.app" class="btn" target="_blank">View Demo</a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Project 2" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Velvety Paletas</h3>
+                        <p>Food delivery app with real-time tracking</p>
+                        <a href="https://velvety-paletas-4a97de.netlify.app" class="btn" target="_blank">View Demo</a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Project 3" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Deft Pony</h3>
+                        <p>Project management tool for teams</p>
+                        <a href="https://deft-pony-6661a6.netlify.app" class="btn" target="_blank">View Demo</a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2015&q=80" alt="Project 4" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Superlative Shortbread</h3>
+                        <p>Analytics dashboard with real-time data</p>
+                        <a href="https://superlative-shortbread-be894a.netlify.app" class="btn" target="_blank">View Demo</a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Project 5" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Sparkly Swan</h3>
+                        <p>Creative portfolio for artists and designers</p>
+                        <a href="https://sparkly-swan-2ae6ef.netlify.app" class="btn" target="_blank">View Demo</a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Project 6" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Boisterous Kringle</h3>
+                        <p>E-learning platform with interactive courses</p>
+                        <a href="https://boisterous-kringle-dccf86.netlify.app" class="btn" target="_blank">View Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="process">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Process</h2>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Discovery</h3>
+                    <p>We begin by understanding your vision, goals, and target audience to create a solid foundation.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Design</h3>
+                    <p>Our designers create stunning, user-centric interfaces that align with your brand identity.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Development</h3>
+                    <p>Our developers bring designs to life using the latest technologies and best practices.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Delivery</h3>
+                    <p>We ensure a smooth launch and provide ongoing support to keep your project running perfectly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Clients Say</h2>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial-slide">
+                    <p class="testimonial-text">"NOXZOR transformed our business with their exceptional web development skills. The website they built for us has significantly increased our online presence and conversions."</p>
+                    <p class="testimonial-author">- Sarah Johnson, TechSolutions Inc.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Team</h2>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Nipan chakraborty</h3>
+                    <p class="member-role">Lead Developer</p>
+                    <p>Specializes in full-stack development with 10+ years of experience.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Biplab das</h3>
+                    <p class="member-role">UI/UX Designer</p>
+                    <p>Creates intuitive and beautiful user experiences for web and mobile.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3>Anirban</h3>
+                    <p class="member-role">Project Manager</p>
+                    <p>Ensures projects are delivered on time and exceed client expectations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectType">Project Type</label>
+                            <select id="projectType" class="form-control" required>
+                                <option value="">Select a project type</option>
+                                <option value="web">Web Development</option>
+                                <option value="mobile">Mobile App</option>
+                                <option value="design">UI/UX Design</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" rows="5" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>noxzorx@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Phone</h3>
+                            <p>+91 9233758386</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Office</h3>
+                            <p>Kumarghat,Unakoti,Tripura</p>
+                        </div>
+                    </div>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/noxzorx?igsh=MWltNmY0NG9nZHdoMA==" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/Noxzor?t=HoA7VrJ5qTE5Pyg27YdHGA&s=08" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.facebook.com/share/171RU6Ca9y/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.linkedin.com/in/noxzor-%C2%A9-53744a354?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Your Idea, Our Code — Let's Create Something Timeless.</h2>
+            <a href="#contact" class="btn">Let's Talk</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>NOXZOR</h3>
+                    <p>Building digital experiences that inspire and transform businesses through innovative technology and design.</p>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/noxzorx?igsh=MWltNmY0NG9nZHdoMA==" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/Noxzor?t=HoA7VrJ5qTE5Pyg27YdHGA&s=08" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.facebook.com/share/171RU6Ca9y/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.linkedin.com/in/noxzor-%C2%A9-53744a354?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#expertise">Expertise</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="#">Mobile Apps</a></li>
+                        <li><a href="#">UI/UX Design</a></li>
+                        <li><a href="#">Digital Strategy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> noxzorx@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> +91 9233758386</li>
+                        <li><i class="fas fa-map-marker-alt"></i>Kumarghat,Unakoti,Tripura</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 NOXZOR. All Rights Reserved. | Let's Build Something Incredible Together 💡</p>
+            </div>
+        </div>
+    </footer>
+    <script src="main.js"></script>
+   </body>
+</html>

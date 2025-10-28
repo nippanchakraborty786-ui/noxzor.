@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOXZOR - Premium Web Hosting Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.co/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #000000;
+            --text-primary: #FFFFFF;
+            --accent: #00FFFF;
+            --accent-hover: #00E0E0;
+            --gray-light: #1A1A1A;
+            --gray-medium: #2A2A2A;
+            --gray-dark: #0A0A0A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            border: 1px solid var(--accent);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 255, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-primary);
+            color: var(--bg-primary);
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #CCCCCC;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+
+        /* Header Styles - FIXED */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            background-color: rgba(0, 0, 0, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px; /* Added to account for fixed header */
+        }
+
+        #particles-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #CCCCCC;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+        /* Hosting Plans */
+        .pricing-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            background-color: var(--gray-light);
+            border-radius: 50px;
+            padding: 5px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .toggle-btn {
+            padding: 10px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn.active {
+            background-color: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        .plans-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .plan-card {
+            background-color: var(--gray-light);
+            border-radius: 10px;
+            padding: 40px 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.1);
+        }
+
+        .plan-card.popular::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            padding: 5px 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-bottom-left-radius: 5px;
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .plan-period {
+            font-size: 1rem;
+            color: #CCCCCC;
+        }
+
+        .plan-features {
+            margin-bottom: 30px;
+        }
+
+        .plan-feature {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--gray-medium);
+        }
+
+        .plan-feature:last-child {
+            border-bottom: none;
+        }
+
+        /* Domain Search */
+        .domain-search {
+            background-color: var(--gray-dark);
+            padding: 80px 0;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            display: flex;
+            background-color: var(--gray-light);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+        }
+
+        .search-btn {
+            padding: 15px 30px;
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .search-results {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: var(--gray-light);
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .result-domain {
+            font-weight: 600;
+        }
+
+        .result-status {
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .available {
+            background-color: rgba(0, 255, 0, 0.2);
+            color: #00FF00;
+        }
+
+        .unavailable {
+            background-color: rgba(255, 0, 0, 0.2);
+            color: #FF0000;
+        }
+
+        /* Features Section */
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--gray-light);
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .feature-description {
+            color: #CCCCCC;
+        }
+
+        /* Control Panel */
+        .control-panel {
+            background-color: var(--gray-dark);
+        }
+
+        .panel-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .panel-text {
+            flex: 1;
+        }
+
+        .panel-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .panel-description {
+            color: #CCCCCC;
+            margin-bottom: 30px;
+        }
+
+        .panel-visual {
+            flex: 1;
+            height: 300px;
+            background-color: var(--gray-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panel-mockup {
+            width: 80%;
+            height: 80%;
+            background-color: var(--gray-medium);
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .panel-mockup::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background-color: var(--gray-dark);
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+        }
+
+        /* Testimonials */
+        .testimonials-slider {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background-color: var(--gray-light);
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .client-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background-color: var(--gray-medium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .client-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .client-review {
+            color: #CCCCCC;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .rating {
+            color: #FFD700;
+            font-size: 1.2rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.9) 100%);
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--gray-dark);
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #CCCCCC;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #CCCCCC;
+        }
+
+        .contact-icon {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--gray-medium);
+            color: #999999;
+            font-size: 0.9rem;
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .scroll-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+        }
+
+        /* Mobile Styles - IMPROVED */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 30px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .panel-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .panel-visual {
+                width: 100%;
+                height: 250px;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .header-container .btn-primary {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                margin-top: 70px;
+                height: calc(100vh - 70px);
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+                text-align: center;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+                padding: 0 15px;
+            }
+
+            .mobile-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--gray-dark);
+                z-index: 1001;
+                padding: 100px 30px 30px;
+                transition: right 0.3s ease;
+                overflow-y: auto;
+            }
+
+            .mobile-menu.active {
+                right: 0;
+            }
+
+            .mobile-nav-links {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .mobile-nav-link {
+                font-size: 1.2rem;
+                padding: 15px 0;
+                border-bottom: 1px solid var(--gray-medium);
+                text-align: center;
+            }
+
+            .close-menu {
+                position: absolute;
+                top: 25px;
+                right: 25px;
+                background: none;
+                border: none;
+                color: var(--text-primary);
+                font-size: 1.8rem;
+                cursor: pointer;
+                z-index: 1002;
+            }
+
+            .pricing-toggle {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .toggle-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .plans-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .plan-card {
+                padding: 30px 20px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-input {
+                padding: 15px;
+            }
+
+            .search-btn {
+                padding: 15px;
+                width: 100%;
+            }
+
+            .features-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .feature-card {
+                padding: 30px 20px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
+            }
+
+            .contact-info li {
+                justify-content: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+
+            .testimonial-card {
+                padding: 30px 20px;
+            }
+
+            .cta-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .section-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .plan-card {
+                padding: 25px 15px;
+            }
+
+            .plan-price {
+                font-size: 2rem;
+            }
+
+            .panel-title {
+                font-size: 1.8rem;
+            }
+
+            .panel-description {
+                font-size: 0.9rem;
+            }
+
+            .cta-title {
+                font-size: 1.8rem;
+            }
+
+            .cta-section {
+                padding: 60px 0;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .scroll-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero-title {
+                font-size: 1.6rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .plan-card {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">NOXZOR</a>
+            <nav class="nav-links">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#hosting" class="nav-link">Hosting</a>
+                <a href="#domains" class="nav-link">Domains</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#support" class="nav-link">Support</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            <a href="#pricing" class="btn btn-primary">Get Hosting</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <canvas id="particles-canvas"></canvas>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Fast, Secure & Scalable Hosting by NOXZOR</h1>
+                <p class="hero-subtitle">Power your business with blazing-fast web hosting backed by enterprise servers.</p>
+                <div class="hero-buttons">
+                    <a href="#pricing" class="btn btn-primary">Get Started</a>
+                    <a href="#hosting" class="btn btn-secondary">View Plans</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-down" id="scrollDown">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 5V19M12 19L19 12M12 19L5 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Hosting Plans Section -->
+    <section id="hosting">
+        <div class="container">
+            <h2 class="section-title">Choose Your Hosting Plan</h2>
+            <p class="section-subtitle">Select the perfect hosting solution for your website, from simple blogs to complex e-commerce platforms.</p>
+            
+            <div class="pricing-toggle">
+                <div class="toggle-btn active" data-period="monthly">Monthly</div>
+                <div class="toggle-btn" data-period="yearly">Yearly (Save 20%)</div>
+            </div>
+            
+            <!-- API: GET_PLANS -->
+            <div class="plans-container">
+                <div class="plan-card">
+                    <h3 class="plan-name">Basic</h3>
+                    <div class="plan-price monthly">$9.99</div>
+                    <div class="plan-price yearly" style="display: none;">$7.99</div>
+                    <div class="plan-period monthly">/month</div>
+                    <div class="plan-period yearly" style="display: none;">/month</div>
+                    <ul class="plan-features">
+                        <li class="plan-feature">1 Website</li>
+                        <li class="plan-feature">10 GB SSD Storage</li>
+                        <li class="plan-feature">Unlimited Bandwidth</li>
+                        <li class="plan-feature">Free SSL Certificate</li>
+                        <li class="plan-feature">Standard Performance</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Buy Now</a>
+                </div>
+                
+                <div class="plan-card popular">
+                    <h3 class="plan-name">Pro</h3>
+                    <div class="plan-price monthly">$19.99</div>
+                    <div class="plan-price yearly" style="display: none;">$15.99</div>
+                    <div class="plan-period monthly">/month</div>
+                    <div class="plan-period yearly" style="display: none;">/month</div>
+                    <ul class="plan-features">
+                        <li class="plan-feature">Unlimited Websites</li>
+                        <li class="plan-feature">50 GB SSD Storage</li>
+                        <li class="plan-feature">Unlimited Bandwidth</li>
+                        <li class="plan-feature">Free SSL Certificate</li>
+                        <li class="plan-feature">Enhanced Performance</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Buy Now</a>
+                </div>
+                
+                <div class="plan-card">
+                    <h3 class="plan-name">Business</h3>
+                    <div class="plan-price monthly">$39.99</div>
+                    <div class="plan-price yearly" style="display: none;">$31.99</div>
+                    <div class="plan-period monthly">/month</div>
+                    <div class="plan-period yearly" style="display: none;">/month</div>
+                    <ul class="plan-features">
+                        <li class="plan-feature">Unlimited Websites</li>
+                        <li class="plan-feature">100 GB SSD Storage</li>
+                        <li class="plan-feature">Unlimited Bandwidth</li>
+                        <li class="plan-feature">Free SSL Certificate</li>
+                        <li class="plan-feature">Premium Performance</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Buy Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Domain Search Section -->
+    <section class="domain-search" id="domains">
+        <div class="container">
+            <h2 class="section-title">Find Your Perfect Domain</h2>
+            <p class="section-subtitle">Search for available domain names and secure your online presence today.</p>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Enter your domain name">
+                    <button class="search-btn">Check Availability</button>
+                </div>
+                
+                <!-- API: DOMAIN_CHECK -->
+                <div class="search-results" id="searchResults">
+                    <div class="result-item">
+                        <span class="result-domain">example.com</span>
+                        <span class="result-status available">Available</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-domain">example.net</span>
+                        <span class="result-status unavailable">Taken</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose NOXZOR</h2>
+            <p class="section-subtitle">We provide industry-leading hosting solutions with cutting-edge technology and exceptional support.</p>
+            
+            <div class="features-container">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">High-Speed Servers</h3>
+                    <p class="feature-description">Our SSD-powered servers ensure lightning-fast load times for your website visitors.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">Free SSL Certificate</h3>
+                    <p class="feature-description">Secure your website with free SSL certificates included with every hosting plan.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3 class="feature-title">99.9% Uptime</h3>
+                    <p class="feature-description">Our robust infrastructure guarantees maximum uptime for your online presence.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🛠️</div>
+                    <h3 class="feature-title">24/7 Support</h3>
+                    <p class="feature-description">Our expert support team is available around the clock to assist you with any issues.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Control Panel Section -->
+    <section class="control-panel" id="support">
+        <div class="container">
+            <div class="panel-content">
+                <div class="panel-text">
+                    <h2 class="panel-title">Your Hosting, Simplified.</h2>
+                    <p class="panel-description">Manage your hosting account with our intuitive control panel. From domain management to email setup, everything is just a click away.</p>
+                    <!-- API: LOGIN_PANEL -->
+                    <a href="#" class="btn btn-primary">Login to Control Panel</a>
+                </div>
+                <div class="panel-visual">
+                    <div class="panel-mockup"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Clients Say</h2>
+            <p class="section-subtitle">Don't just take our word for it - hear from our satisfied customers.</p>
+            
+            <div class="testimonials-slider swiper">
+                <div class="swiper-wrapper">
+                    <div class="testimonial-card swiper-slide">
+                        <div class="client-photo">JS</div>
+                        <h3 class="client-name">John Smith</h3>
+                        <p class="client-review">"NOXZOR hosting has been a game-changer for my business. The speed and reliability are unmatched, and their support team is incredibly responsive."</p>
+                        <div class="rating">★★★★★</div>
+                    </div>
+                    
+                    <div class="testimonial-card swiper-slide">
+                        <div class="client-photo">SJ</div>
+                        <h3 class="client-name">Sarah Johnson</h3>
+                        <p class="client-review">"I've tried multiple hosting providers, but NOXZOR stands out with their exceptional performance and customer service. Highly recommended!"</p>
+                        <div class="rating">★★★★★</div>
+                    </div>
+                    
+                    <div class="testimonial-card swiper-slide">
+                        <div class="client-photo">MD</div>
+                        <h3 class="client-name">Michael Davis</h3>
+                        <p class="client-review">"The migration process was seamless, and my website has never been faster. The control panel is intuitive and makes management a breeze."</p>
+                        <div class="rating">★★★★★</div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">Ready to launch your next big project?</h2>
+            <a href="#pricing" class="btn btn-primary">Start Hosting Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>NOXZOR</h3>
+                    <p style="color: #CCCCCC; margin-bottom: 20px;">Premium web hosting solutions for businesses of all sizes.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">t</a>
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">ig</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#hosting">Hosting</a></li>
+                        <li><a href="#domains">Domains</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#support">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><span class="contact-icon">✉️</span> support@noxzor.com</li>
+                        <li><span class="contact-icon">📞</span> +1 (555) 123-4567</li>
+                        <li><span class="contact-icon">📍</span> 123 Hosting Street, Tech City</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © 2025 NOXZOR. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 19V5M12 5L5 12M12 5L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
+
+    <script>
+        // Configuration for API integration
+        // TODO: Replace static data with actual Reseller API fetch here
+        // Example:
+        // fetch(`${API_BASE_URL}/plans`, { headers: { Authorization: 'Bearer API_KEY' }})
+        //   .then(res => res.json())
+        //   .then(data => renderPlans(data))
+        
+        const API_CONFIG = {
+            baseUrl: "https://api.yourresellerprovider.com",
+            apiKey: "YOUR_API_KEY",
+            endpoints: {
+                getPlans: "/plans",
+                createAccount: "/account/create",
+                domainCheck: "/domain/check",
+                manageAccount: "/account/manage"
+            }
+        };
+
+        // DOM Elements
+        const header = document.getElementById('header');
+        const scrollDown = document.getElementById('scrollDown');
+        const scrollToTop = document.getElementById('scrollToTop');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMenu = document.getElementById('closeMenu');
+        const toggleBtns = document.querySelectorAll('.toggle-btn');
+        const searchBtn = document.querySelector('.search-btn');
+        const searchResults = document.getElementById('searchResults');
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Show/hide scroll to top button
+            if (window.scrollY > 500) {
+                scrollToTop.classList.add('active');
+            } else {
+                scrollToTop.classList.remove('active');
+            }
+        });
+
+        // Smooth scroll for navigation links - FIXED
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Calculate offset based on header height
+                    const headerHeight = document.getElementById('header').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.remove('active');
+                }
+            });
+        });
+
+        // Scroll down button
+        scrollDown.addEventListener('click', () => {
+            const headerHeight = document.getElementById('header').offsetHeight;
+            const targetPosition = document.getElementById('hosting').offsetTop - headerHeight;
+            
+            window.scrollTo({
+                top: targetPosition,
+                behavior: 'smooth'
+            });
+        });
+
+        // Scroll to top button
+        scrollToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (mobileMenu.classList.contains('active') && 
+                !mobileMenu.contains(e.target) && 
+                e.target !== mobileMenuBtn) {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Pricing toggle
+        toggleBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const period = btn.getAttribute('data-period');
+                
+                // Update active state
+                toggleBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Show/hide prices based on period
+                const monthlyPrices = document.querySelectorAll('.monthly');
+                const yearlyPrices = document.querySelectorAll('.yearly');
+                
+                if (period === 'monthly') {
+                    monthlyPrices.forEach(el => el.style.display = 'block');
+                    yearlyPrices.forEach(el => el.style.display = 'none');
+                } else {
+                    monthlyPrices.forEach(el => el.style.display = 'none');
+                    yearlyPrices.forEach(el => el.style.display = 'block');
+                }
+            });
+        });
+
+        // Domain search functionality
+        searchBtn.addEventListener('click', () => {
+            // Show loading animation
+            searchResults.style.display = 'block';
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                // In a real implementation, this would be replaced with actual API call
+                // API: DOMAIN_CHECK
+                console.log('Domain check API would be called here');
+            }, 1000);
+        });
+
+        // Initialize Swiper for testimonials
+        const swiper = new Swiper('.testimonials-slider', {
+            loop: true,
+            autoplay: {
+                delay: 5000,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                320: {
+                    slidesPerView: 1,
+                    spaceBetween: 20
+                },
+                768: {
+                    slidesPerView: 1,
+                    spaceBetween: 30
+                },
+                1024: {
+                    slidesPerView: 1,
+                    spaceBetween: 40
+                }
+            }
+        });
+
+        // Three.js Particle Animation for Hero Section
+        function initParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            if (!canvas) return;
+            
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            
+            // Create particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = window.innerWidth < 768 ? 500 : 1000;
+            
+            const posArray = new Float32Array(particlesCount * 3);
+            
+            for (let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 10;
+            }
+            
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: window.innerWidth < 768 ? 0.008 : 0.005,
+                color: 0x00ffff,
+            });
+            
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+            
+            camera.position.z = 5;
+            
+            // Animation
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                particlesMesh.rotation.x += 0.0005;
+                particlesMesh.rotation.y += 0.001;
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        // Initialize GSAP animations
+        function initAnimations() {
+            // Register ScrollTrigger plugin
+            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+                
+                // Animate elements on scroll
+                gsap.utils.toArray('.plan-card, .feature-card, .testimonial-card').forEach(card => {
+                    gsap.fromTo(card, {
+                        opacity: 0,
+                        y: 50
+                    }, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        scrollTrigger: {
+                            trigger: card,
+                            start: 'top 80%',
+                            end: 'bottom 20%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    });
+                });
+                
+                // Hero section animation
+                gsap.from('.hero-title', {
+                    duration: 1,
+                    y: 50,
+                    opacity: 0,
+                    ease: 'power3.out'
+                });
+                
+                gsap.from('.hero-subtitle', {
+                    duration: 1,
+                    y: 30,
+                    opacity: 0,
+                    delay: 0.3,
+                    ease: 'power3.out'
+                });
+                
+                gsap.from('.hero-buttons', {
+                    duration: 1,
+                    y: 30,
+                    opacity: 0,
+                    delay: 0.6,
+                    ease: 'power3.out'
+                });
+            }
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            initParticles();
+            initAnimations();
+        });
+    </script>
+</body>
+</html>
